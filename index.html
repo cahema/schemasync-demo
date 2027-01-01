@@ -1,0 +1,483 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SchemaSync for monday.com — Push Columns &amp; Groups Across Live Boards Without Enterprise</title>
+  <meta name="description" content="Diff a Master Template against your live monday.com client boards and propagate new columns and groups in bulk on Standard &amp; Pro plans — hosted natively on monday code." />
+  <meta property="og:title" content="SchemaSync for monday.com — Master-to-Fleet Schema Diff" />
+  <meta property="og:description" content="Keep 15–150 live monday.com boards aligned without upgrading to Enterprise. Try the interactive schema diff and join the Free Public Beta." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Crect x='2' y='2' width='24' height='24' rx='6' fill='%230073EA'/%3E%3Crect x='7' y='7.5' width='5' height='13' rx='1.5' fill='%23FFFFFF'/%3E%3Crect x='14' y='7.5' width='7' height='5' rx='1.5' fill='%23A3D3FF'/%3E%3Crect x='14' y='15.5' width='7' height='5' rx='1.5' fill='%2300C875'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#demo-sandbox">Skip to interactive demo</a>
+
+  <header class="top-nav" id="top-nav">
+    <div class="container nav-inner">
+      <a class="brand" href="#hero" aria-label="SchemaSync Home">
+        <svg class="brand-mark" width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <rect x="2" y="2" width="24" height="24" rx="6" fill="#0073EA" />
+          <rect x="7" y="7.5" width="5" height="13" rx="1.5" fill="#FFFFFF" />
+          <rect x="14" y="7.5" width="7" height="5" rx="1.5" fill="#A3D3FF" />
+          <rect x="14" y="15.5" width="7" height="5" rx="1.5" fill="#00C875" />
+        </svg>
+        <span class="brand-name">SchemaSync</span>
+        <span class="brand-sub">for monday.com</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#demo-sandbox">Demo</a>
+        <a href="#capabilities">Capabilities</a>
+        <a href="#roi-calculator">ROI</a>
+        <a href="#pricing">Pricing</a>
+      </nav>
+
+      <a class="btn btn-primary btn-sm" id="nav-cta" href="#waitlist">Join Free Beta</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero" id="hero">
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <h1>Push columns and groups across live monday.com boards — without Enterprise.</h1>
+          <p class="hero-lead">
+            <strong>Managed Templates</strong> and <strong>Column Templates</strong> sit behind the Enterprise paywall.
+            <strong>SchemaSync</strong> installs as a native <strong>Board View</strong> on Standard and Pro plans, diffs your Master Template against active client boards, and propagates missing columns and groups cleanly via <code>monday code</code> — exempt from the 1,000 calls/day personal token limit.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#demo-sandbox">Try Interactive Diff</a>
+            <a class="btn btn-secondary" href="#waitlist">Join Free Beta</a>
+          </div>
+          <dl class="hero-facts">
+            <div>
+              <dt>UI Surface</dt>
+              <dd>Board View (Standard, Pro &amp; Enterprise)</dd>
+            </div>
+            <div>
+              <dt>API Quota</dt>
+              <dd>OAuth Marketplace exempt from 1k/day cap</dd>
+            </div>
+            <div>
+              <dt>Hosting</dt>
+              <dd>Native <code>monday code</code> · Zero external DB egress</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 1: Interactive Sandbox -->
+    <section class="section" id="demo-sandbox">
+      <div class="container">
+        <div class="section-heading">
+          <h2>Interactive Master-to-Fleet Schema Diff</h2>
+          <p>Add a column or group to the Master Template on the left, inspect the live Git-style diff and real <code>2026-10</code> GraphQL mutations on the right, then run a simulated batch sync.</p>
+        </div>
+
+        <div class="workspace-frame" role="region" aria-label="SchemaSync Board View interactive simulation">
+          <!-- Simulated monday.com Board View header chrome -->
+          <div class="board-chrome">
+            <div class="board-identity">
+              <span class="board-dot" aria-hidden="true"></span>
+              <div>
+                <div class="board-title-row">
+                  <span class="board-name">Master Template · Agency Client Ops</span>
+                  <span class="plan-tag">Standard / Pro compatible</span>
+                </div>
+                <div class="board-tabs" aria-hidden="true">
+                  <span class="board-tab">Main Table</span>
+                  <span class="board-tab">Timeline</span>
+                  <span class="board-tab is-active">SchemaSync View</span>
+                </div>
+              </div>
+            </div>
+            <div class="chrome-meta">
+              <span class="meta-chip" id="fleet-summary-chip">5 boards connected</span>
+              <span class="meta-chip meta-chip-warn" id="fleet-drift-chip">Scanning…</span>
+            </div>
+          </div>
+
+          <div class="sandbox-grid">
+            <!-- Left: Master Template Panel -->
+            <div class="panel master-panel" id="master-panel">
+              <div class="panel-header">
+                <div>
+                  <h3>Master Schema</h3>
+                  <p class="panel-sub">Source of truth pinned to this board</p>
+                </div>
+                <span class="count-pill" id="master-count">4 cols · 3 groups</span>
+              </div>
+
+              <div class="schema-group-block">
+                <div class="sub-label">Columns</div>
+                <ul class="schema-list" id="master-columns-list"></ul>
+              </div>
+
+              <div class="schema-group-block">
+                <div class="sub-label">Groups</div>
+                <ul class="schema-list" id="master-groups-list"></ul>
+              </div>
+
+              <div class="schema-actions">
+                <div class="sub-label">Simulate a template update</div>
+                <div class="quick-add-row">
+                  <button type="button" class="btn-chip" id="quick-add-sla">+ Add &ldquo;SLA Tier&rdquo; (Status)</button>
+                  <button type="button" class="btn-chip" id="quick-add-invoice">+ Add &ldquo;Invoice Ready&rdquo; (Checkbox)</button>
+                  <button type="button" class="btn-chip" id="quick-add-group">+ Add &ldquo;Retainer Review&rdquo; (Group)</button>
+                </div>
+
+                <form class="custom-col-form" id="custom-col-form" novalidate>
+                  <label class="sr-only" for="custom-col-name">New column name</label>
+                  <input id="custom-col-name" type="text" placeholder="Custom column name…" maxlength="40" autocomplete="off" />
+                  <label class="sr-only" for="custom-col-type">Column type</label>
+                  <select id="custom-col-type">
+                    <option value="status">Status</option>
+                    <option value="dropdown">Dropdown</option>
+                    <option value="text">Text</option>
+                    <option value="numbers">Numbers</option>
+                    <option value="date">Date</option>
+                    <option value="people">People</option>
+                    <option value="checkbox">Checkbox</option>
+                  </select>
+                  <button type="submit" class="btn btn-secondary btn-xs" id="custom-col-add">Add</button>
+                </form>
+                <p class="form-hint" id="custom-col-hint" role="alert"></p>
+              </div>
+            </div>
+
+            <!-- Right: Fleet & Diff Panel -->
+            <div class="panel fleet-panel" id="fleet-panel">
+              <div class="panel-header fleet-toolbar">
+                <div>
+                  <h3>Connected Client Fleet</h3>
+                  <p class="panel-sub">Select boards to sync or click any row to inspect its diff</p>
+                </div>
+                <div class="filter-group" role="group" aria-label="Filter boards">
+                  <button type="button" class="filter-btn is-active" id="filter-all" data-filter="all">All (5)</button>
+                  <button type="button" class="filter-btn" id="filter-out" data-filter="out">Out of sync</button>
+                </div>
+              </div>
+
+              <div class="fleet-table-wrap">
+                <table class="fleet-table" aria-label="Fleet boards synchronization status">
+                  <thead>
+                    <tr>
+                      <th class="col-check">
+                        <label class="sr-only" for="select-all-boards">Select all visible boards</label>
+                        <input type="checkbox" id="select-all-boards" />
+                      </th>
+                      <th>Board</th>
+                      <th>Columns / Groups</th>
+                      <th>Status</th>
+                    </tr>
+                  </thead>
+                  <tbody id="fleet-tbody"></tbody>
+                </table>
+              </div>
+
+              <!-- Diff Viewer -->
+              <div class="diff-viewer" id="diff-viewer">
+                <div class="diff-header">
+                  <div class="diff-title-wrap">
+                    <span class="diff-label">Inspecting:</span>
+                    <strong id="inspected-board-name">Acme Corp — Q1 Delivery</strong>
+                  </div>
+                  <div class="diff-tabs" role="tablist" aria-label="Diff view mode">
+                    <button type="button" role="tab" aria-selected="true" class="diff-tab is-active" id="tab-visual-diff">Visual Diff</button>
+                    <button type="button" role="tab" aria-selected="false" class="diff-tab" id="tab-graphql-preview">GraphQL Mutations</button>
+                  </div>
+                </div>
+
+                <div class="diff-body" id="diff-visual-panel" role="tabpanel" aria-labelledby="tab-visual-diff"></div>
+                <div class="diff-body diff-code-panel" id="diff-graphql-panel" role="tabpanel" aria-labelledby="tab-graphql-preview" hidden>
+                  <div class="code-meta">
+                    <span>Endpoint: <code>POST https://api.monday.com/v2</code></span>
+                    <span>Header: <code>API-Version: 2026-10</code></span>
+                  </div>
+                  <pre class="graphql-pre" id="graphql-code"></pre>
+                </div>
+              </div>
+
+              <!-- Action Bar -->
+              <div class="action-bar">
+                <div class="action-summary" id="action-summary">Select one or more boards to propagate.</div>
+                <div class="action-buttons">
+                  <button type="button" class="btn btn-secondary btn-sm" id="btn-reset">Reset Demo</button>
+                  <button type="button" class="btn btn-primary btn-sm" id="btn-propagate">Propagate to Selected Boards</button>
+                </div>
+              </div>
+
+              <!-- Propagation Log Drawer -->
+              <div class="log-drawer" id="propagation-log" hidden aria-live="polite">
+                <div class="log-header">
+                  <span class="log-title">monday code · Pub/Sub Queue Sync Log</span>
+                  <span class="log-status" id="log-status">Running…</span>
+                </div>
+                <ol class="log-entries" id="log-entries"></ol>
+                <div class="log-cta" id="log-cta" hidden>
+                  <span>Want to run this against your real boards?</span>
+                  <a href="#waitlist">Request a Free Beta invite →</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Capabilities & Honest API Boundaries -->
+    <section class="section section-alt" id="capabilities">
+      <div class="container">
+        <div class="section-heading">
+          <h2>Built for Deterministic Engineering — Transparent About API Limits</h2>
+          <p>Most sync tools in the marketplace move individual <em>items</em> between boards. SchemaSync governs board <em>structure</em> (columns and groups) and states every platform boundary upfront.</p>
+        </div>
+
+        <div class="two-col-compare">
+          <div class="compare-col">
+            <h3 class="compare-head compare-head-yes">What SchemaSync automates</h3>
+            <ul class="check-list">
+              <li>
+                <strong>Missing column creation across fleets</strong>
+                <span>Creates <code>status</code>, <code>dropdown</code>, <code>text</code>, <code>numbers</code>, <code>date</code>, <code>people</code>, <code>checkbox</code>, <code>link</code>, and <code>board_relation</code> columns with typed <code>2026-10</code> mutations.</span>
+              </li>
+              <li>
+                <strong>Deterministic group provisioning</strong>
+                <span>Adds missing groups with matching titles and colors so client boards share one reporting backbone.</span>
+              </li>
+              <li>
+                <strong>Read-only label drift detection</strong>
+                <span>Compares sorted Status and Dropdown label sets so index reordering never creates false positives.</span>
+              </li>
+              <li>
+                <strong>Low-complexity schema scans</strong>
+                <span>Queries <code>boards { groups columns }</code> without touching <code>items_page</code> — under 5,000 complexity points per board and exempt from the Standard 1,000 calls/day personal token limit.</span>
+              </li>
+              <li>
+                <strong>Native <code>monday code</code> hosting</strong>
+                <span>Runs on monday.com&rsquo;s own serverless runtime with native Document DB and Pub/Sub Queue — your board metadata never leaves monday infrastructure.</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="compare-col">
+            <h3 class="compare-head compare-head-limit">Known monday.com public API boundaries</h3>
+            <ul class="limit-list">
+              <li>
+                <strong>No automation recipe cloning</strong>
+                <span>The public GraphQL API does not allow creating or copying native board automation recipes across boards.</span>
+              </li>
+              <li>
+                <strong>Existing Status labels stay untouched</strong>
+                <span><code>change_column_metadata</code> cannot overwrite Status labels after column creation. SchemaSync intentionally reports drift read-only instead of risking broken automations or renamed reporting states.</span>
+              </li>
+              <li>
+                <strong>Non-destructive by default</strong>
+                <span>SchemaSync never deletes columns, groups, or item values from live client boards — propagation is strictly additive.</span>
+              </li>
+              <li>
+                <strong>Account Settings View is optional</strong>
+                <span>All core diffing and bulk sync workflows live inside the primary <strong>Board View</strong>, ensuring full parity across Standard, Pro, and Enterprise workspaces.</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: ROI Calculator -->
+    <section class="section" id="roi-calculator">
+      <div class="container">
+        <div class="section-heading">
+          <h2>Time &amp; Enterprise-Upgrade Calculator</h2>
+          <p>Estimate monthly manual admin work saved and the annual cost gap between upgrading every seat to Enterprise versus flat account-level pricing.</p>
+        </div>
+
+        <div class="roi-panel">
+          <div class="roi-inputs">
+            <div class="slider-row">
+              <div class="slider-head">
+                <label for="calc-boards">Live client / project boards</label>
+                <output id="calc-boards-out" for="calc-boards">35 boards</output>
+              </div>
+              <input type="range" id="calc-boards" min="10" max="150" step="1" value="35" />
+            </div>
+
+            <div class="slider-row">
+              <div class="slider-head">
+                <label for="calc-changes">Schema updates per month</label>
+                <output id="calc-changes-out" for="calc-changes">4 changes/mo</output>
+              </div>
+              <input type="range" id="calc-changes" min="1" max="12" step="1" value="4" />
+            </div>
+
+            <div class="slider-row">
+              <div class="slider-head">
+                <label for="calc-seats">Workspace team seats</label>
+                <output id="calc-seats-out" for="calc-seats">20 seats</output>
+              </div>
+              <input type="range" id="calc-seats" min="5" max="100" step="1" value="20" />
+            </div>
+
+            <p class="roi-note">Assumptions: ~2 minutes per board per manual column/group rollout and estimated $16–$24/seat/month uplift when moving from Standard/Pro to Enterprise quotes (compared against flat $29–$149/account/month SchemaSync tiers).</p>
+          </div>
+
+          <div class="roi-outputs" aria-live="polite">
+            <div class="metric">
+              <span class="metric-label">Manual admin time saved</span>
+              <span class="metric-value" id="out-hours">4.7 hrs/mo</span>
+              <span class="metric-sub" id="out-ops">140 manual board edits avoided monthly</span>
+            </div>
+            <div class="metric-divider"></div>
+            <div class="metric">
+              <span class="metric-label">Est. Enterprise upgrade avoided</span>
+              <span class="metric-value metric-value-accent" id="out-savings">$3,012–$4,932 / yr</span>
+              <span class="metric-sub" id="out-tier">Compared to planned Growth tier ($69/mo flat)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Planned Pricing Preview -->
+    <section class="section section-alt" id="pricing">
+      <div class="container">
+        <div class="section-heading">
+          <h2>100% Free during Public Beta</h2>
+          <p>Planned Marketplace pricing after beta approval — flat per account (not per seat), with a 14-day native free trial.</p>
+        </div>
+
+        <div class="pricing-grid">
+          <div class="price-tier">
+            <div class="tier-top">
+              <h3>Starter</h3>
+              <p class="tier-desc">Small agencies &amp; ops teams standardizing client boards.</p>
+            </div>
+            <div class="tier-price">
+              <span class="currency">$</span><span class="amount">29</span><span class="period">/mo</span>
+            </div>
+            <ul class="tier-features">
+              <li>Up to 15 synced live boards</li>
+              <li>On-demand Master-to-Fleet diff &amp; sync</li>
+              <li>Board View on Standard &amp; Pro</li>
+              <li>Read-only Status &amp; Dropdown drift report</li>
+            </ul>
+            <a class="btn btn-secondary btn-full" href="#waitlist">Join Free Beta</a>
+          </div>
+
+          <div class="price-tier price-tier-featured">
+            <div class="tier-badge">Most Popular · Agencies &amp; PMOs</div>
+            <div class="tier-top">
+              <h3>Growth</h3>
+              <p class="tier-desc">Growing delivery teams rolling out new fields weekly.</p>
+            </div>
+            <div class="tier-price">
+              <span class="currency">$</span><span class="amount">69</span><span class="period">/mo</span>
+            </div>
+            <ul class="tier-features">
+              <li>Up to 75 synced live boards</li>
+              <li>Scheduled drift alerts</li>
+              <li>Bulk column + group propagation queue</li>
+              <li>Priority email support</li>
+            </ul>
+            <a class="btn btn-primary btn-full" href="#waitlist">Join Free Beta</a>
+          </div>
+
+          <div class="price-tier">
+            <div class="tier-top">
+              <h3>Scale</h3>
+              <p class="tier-desc">Multi-department workspaces governing large fleets.</p>
+            </div>
+            <div class="tier-price">
+              <span class="currency">$</span><span class="amount">149</span><span class="period">/mo</span>
+            </div>
+            <ul class="tier-features">
+              <li>Unlimited synced live boards</li>
+              <li>Multi-workspace fleet sync</li>
+              <li>Propagation audit log export</li>
+              <li>Dedicated migration guidance</li>
+            </ul>
+            <a class="btn btn-secondary btn-full" href="#waitlist">Join Free Beta</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: Free Beta Waitlist -->
+    <section class="section" id="waitlist">
+      <div class="container waitlist-wrap">
+        <div class="waitlist-copy">
+          <h2>Request Early Access to the Free Public Beta</h2>
+          <p>We&rsquo;re onboarding our first wave of Standard and Pro workspace admins managing 10+ live boards. Early beta workspaces lock in free usage during the full review and beta period.</p>
+          <ul class="waitlist-perks">
+            <li>Zero billing card required during beta</li>
+            <li>Direct influence on column-type coverage &amp; drift alerts</li>
+            <li>One short email when your Marketplace beta invite is ready</li>
+          </ul>
+        </div>
+
+        <form class="waitlist-form" id="waitlist-form" novalidate>
+          <div class="field">
+            <label for="waitlist-email">Work email <span class="req" aria-hidden="true">*</span></label>
+            <input id="waitlist-email" name="email" type="email" required placeholder="alex@agency.com" autocomplete="email" />
+          </div>
+
+          <fieldset class="field" id="waitlist-plan">
+            <legend>Current monday.com plan <span class="req" aria-hidden="true">*</span></legend>
+            <div class="radio-pills">
+              <label class="pill-option"><input type="radio" name="plan" value="Standard" required /><span>Standard</span></label>
+              <label class="pill-option"><input type="radio" name="plan" value="Pro" /><span>Pro</span></label>
+              <label class="pill-option"><input type="radio" name="plan" value="Enterprise" /><span>Enterprise</span></label>
+              <label class="pill-option"><input type="radio" name="plan" value="Not sure" /><span>Not sure</span></label>
+            </div>
+          </fieldset>
+
+          <fieldset class="field" id="waitlist-boards">
+            <legend>Active live boards <span class="req" aria-hidden="true">*</span></legend>
+            <div class="radio-pills">
+              <label class="pill-option"><input type="radio" name="boards" value="< 10 boards" required /><span>&lt; 10 boards</span></label>
+              <label class="pill-option"><input type="radio" name="boards" value="10-50 boards" /><span>10–50 boards</span></label>
+              <label class="pill-option"><input type="radio" name="boards" value="50+ boards" /><span>50+ boards</span></label>
+            </div>
+          </fieldset>
+
+          <div class="field">
+            <label for="waitlist-pain">Biggest schema headache today <span class="opt">(optional)</span></label>
+            <textarea id="waitlist-pain" name="pain" rows="3" placeholder="e.g., Every time we add a QA status column, I spend an hour updating 40 client boards by hand…"></textarea>
+          </div>
+
+          <label class="consent-row" for="waitlist-consent">
+            <input id="waitlist-consent" name="consent" type="checkbox" required />
+            <span>I agree to receive a one-time email invite and beta updates for SchemaSync (GDPR / LSSI-CE opt-in; unsubscribe anytime).</span>
+          </label>
+
+          <button type="submit" class="btn btn-primary btn-full" id="waitlist-submit">Request Free Beta Invite</button>
+
+          <div id="waitlist-status" class="form-status" role="status" aria-live="polite" hidden></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <strong>SchemaSync</strong> for monday.com · Interactive validation preview
+      </div>
+      <p class="footer-privacy">
+        Zero tracking cookies or third-party ad pixels. Your email is used strictly to send your SchemaSync Free Beta invite. Not affiliated with or endorsed by monday.com Ltd.
+      </p>
+      <div class="footer-copy">&copy; 2027 SchemaSync</div>
+    </div>
+  </footer>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
