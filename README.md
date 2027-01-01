@@ -1,6 +1,6 @@
-# SchemaSync for monday.com — Interactive Schema Diff Demo (Gate 1)
+# SchemaSync — Interactive Schema Diff Demo (Gate 1)
 
-Interactive static validation demo and Free Beta waitlist for **SchemaSync**, a native `monday code` app that brings Master-to-Fleet board schema diffing and deterministic column/group propagation to `monday.com` **Standard** and **Pro** workspaces without requiring an Enterprise upgrade.
+Interactive static validation demo and Free Beta waitlist for **SchemaSync**, a native `monday code` app bringing Git-style Master-to-Fleet board schema diffing, planned **monday Sidekick** drift queries, and deterministic column/group propagation across **Standard**, **Pro**, and **Enterprise** workspaces.
 
 - **Zero build step:** Pure HTML5, Vanilla CSS, and ES Modules JavaScript.
 - **No tracking cookies:** Only explicit opt-in waitlist submissions are sent to the configured form provider.

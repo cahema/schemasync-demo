@@ -809,14 +809,16 @@ function bindDemoEvents() {
 function updateRoi() {
   const boards = Number(document.getElementById("calc-boards").value);
   const changes = Number(document.getElementById("calc-changes").value);
-  const seats = Number(document.getElementById("calc-seats").value);
+  const rate = Number(document.getElementById("calc-rate").value);
 
   document.getElementById("calc-boards-out").textContent = `${boards} boards`;
   document.getElementById("calc-changes-out").textContent = `${changes} change${changes === 1 ? "" : "s"}/mo`;
-  document.getElementById("calc-seats-out").textContent = `${seats} seats`;
+  document.getElementById("calc-rate-out").textContent = `$${rate}/hr`;
 
   const editsPerMonth = boards * changes;
   const hoursSaved = (editsPerMonth * 2) / 60;
+  const annualHours = hoursSaved * 12;
+  const annualValue = Math.round(annualHours * rate);
 
   let tierName = "Starter";
   let tierPrice = 29;
@@ -828,17 +830,14 @@ function updateRoi() {
     tierPrice = 69;
   }
 
-  const entLowAnnual = Math.max(0, Math.round((seats * 16 - tierPrice) * 12));
-  const entHighAnnual = Math.max(0, Math.round((seats * 24 - tierPrice) * 12));
-
   document.getElementById("out-hours").textContent = `${hoursSaved.toFixed(1)} hrs/mo`;
-  document.getElementById("out-ops").textContent = `${editsPerMonth.toLocaleString()} manual board edits avoided monthly`;
-  document.getElementById("out-savings").textContent = `$${entLowAnnual.toLocaleString()}–$${entHighAnnual.toLocaleString()} / yr`;
-  document.getElementById("out-tier").textContent = `Compared to planned ${tierName} tier ($${tierPrice}/mo flat)`;
+  document.getElementById("out-ops").textContent = `${editsPerMonth.toLocaleString()} manual board edits automated monthly`;
+  document.getElementById("out-savings").textContent = `$${annualValue.toLocaleString()} / yr`;
+  document.getElementById("out-tier").textContent = `${annualHours.toFixed(1)} hrs/yr saved · planned ${tierName} tier ($${tierPrice}/mo flat)`;
 }
 
 function bindRoiEvents() {
-  for (const id of ["calc-boards", "calc-changes", "calc-seats"]) {
+  for (const id of ["calc-boards", "calc-changes", "calc-rate"]) {
     document.getElementById(id).addEventListener("input", updateRoi);
   }
   updateRoi();

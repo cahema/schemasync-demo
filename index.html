@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>SchemaSync for monday.com — Push Columns &amp; Groups Across Live Boards Without Enterprise</title>
-  <meta name="description" content="Diff a Master Template against your live monday.com client boards and propagate new columns and groups in bulk on Standard &amp; Pro plans — hosted natively on monday code." />
-  <meta property="og:title" content="SchemaSync for monday.com — Master-to-Fleet Schema Diff" />
-  <meta property="og:description" content="Keep 15–150 live monday.com boards aligned without upgrading to Enterprise. Try the interactive schema diff and join the Free Public Beta." />
+  <title>SchemaSync — Git-Style Schema Diff &amp; Bulk Column Sync for monday.com Boards</title>
+  <meta name="description" content="Compare a Master Template against live client boards, audit column and label drift with monday Sidekick, and propagate new columns and groups in bulk across Standard, Pro, and Enterprise workspaces." />
+  <meta property="og:title" content="SchemaSync — Master-to-Fleet Schema Diff for monday.com Boards" />
+  <meta property="og:description" content="Compare a Master Template against live client boards, audit column and label drift with Sidekick, and propagate new columns and groups in bulk across Standard, Pro, and Enterprise workspaces." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://schemasync.cahema.net/" />
   <link rel="canonical" href="https://schemasync.cahema.net/" />
@@ -29,7 +29,7 @@
           <rect x="14" y="15.5" width="7" height="5" rx="1.5" fill="#00C875" />
         </svg>
         <span class="brand-name">SchemaSync</span>
-        <span class="brand-sub">for monday.com</span>
+        <span class="brand-sub">Master-to-Fleet Board Governance</span>
       </a>
 
       <nav class="nav-links" aria-label="Primary">
@@ -48,10 +48,9 @@
     <section class="hero" id="hero">
       <div class="container hero-inner">
         <div class="hero-copy">
-          <h1>Push columns and groups across live monday.com boards — without Enterprise.</h1>
+          <h1>Git-style schema diff and bulk column sync for multi-board workspaces.</h1>
           <p class="hero-lead">
-            <strong>Managed Templates</strong> and <strong>Column Templates</strong> sit behind the Enterprise paywall.
-            <strong>SchemaSync</strong> installs as a native <strong>Board View</strong> on Standard and Pro plans, diffs your Master Template against active client boards, and propagates missing columns and groups cleanly via <code>monday code</code> — exempt from the 1,000 calls/day personal token limit.
+            Managing 15–150 live client or project boards from one Master Template? <strong>SchemaSync</strong> runs natively as a <strong>Board View</strong> with <strong>monday Sidekick</strong> drift queries across Standard, Pro, and Enterprise workspaces — diffing your template against active boards and propagating missing columns and groups cleanly on <code>monday code</code>.
           </p>
           <div class="hero-actions">
             <a class="btn btn-primary" href="#demo-sandbox">Try Interactive Diff</a>
@@ -59,12 +58,12 @@
           </div>
           <dl class="hero-facts">
             <div>
-              <dt>UI Surface</dt>
-              <dd>Board View (Standard, Pro &amp; Enterprise)</dd>
+              <dt>UI &amp; AI</dt>
+              <dd>Board View + monday Sidekick Tool</dd>
             </div>
             <div>
-              <dt>API Quota</dt>
-              <dd>OAuth Marketplace exempt from 1k/day cap</dd>
+              <dt>Compatibility</dt>
+              <dd>Standard, Pro &amp; Enterprise plans</dd>
             </div>
             <div>
               <dt>Hosting</dt>
@@ -91,7 +90,7 @@
               <div>
                 <div class="board-title-row">
                   <span class="board-name">Master Template · Agency Client Ops</span>
-                  <span class="plan-tag">Standard / Pro compatible</span>
+                  <span class="plan-tag">Standard · Pro · Enterprise</span>
                 </div>
                 <div class="board-tabs" aria-hidden="true">
                   <span class="board-tab">Main Table</span>
@@ -259,8 +258,12 @@
                 <span>Compares sorted Status and Dropdown label sets so index reordering never creates false positives.</span>
               </li>
               <li>
+                <strong>Natural-language drift checks with monday Sidekick</strong>
+                <span>Ask monday Sidekick &ldquo;Which client boards are missing columns from Master Template?&rdquo; to get a deterministic drift summary and jump straight into the Board View before applying any changes.</span>
+              </li>
+              <li>
                 <strong>Low-complexity schema scans</strong>
-                <span>Queries <code>boards { groups columns }</code> without touching <code>items_page</code> — under 5,000 complexity points per board and exempt from the Standard 1,000 calls/day personal token limit.</span>
+                <span>Queries <code>boards { groups columns }</code> without touching <code>items_page</code> — under 5,000 complexity points per board; approved Marketplace apps are exempt from personal-token daily call limits.</span>
               </li>
               <li>
                 <strong>Native <code>monday code</code> hosting</strong>
@@ -298,8 +301,8 @@
     <section class="section" id="roi-calculator">
       <div class="container">
         <div class="section-heading">
-          <h2>Time &amp; Enterprise-Upgrade Calculator</h2>
-          <p>Estimate monthly manual admin work saved and the annual cost gap between upgrading every seat to Enterprise versus flat account-level pricing.</p>
+          <h2>Manual Admin Time &amp; Ops Cost Calculator</h2>
+          <p>Estimate how many repetitive board edits and admin hours your team saves each month by rolling out schema changes from a single Master Template.</p>
         </div>
 
         <div class="roi-panel">
@@ -322,26 +325,26 @@
 
             <div class="slider-row">
               <div class="slider-head">
-                <label for="calc-seats">Workspace team seats</label>
-                <output id="calc-seats-out" for="calc-seats">20 seats</output>
+                <label for="calc-rate">Admin hourly cost (USD)</label>
+                <output id="calc-rate-out" for="calc-rate">$65/hr</output>
               </div>
-              <input type="range" id="calc-seats" min="5" max="100" step="1" value="20" />
+              <input type="range" id="calc-rate" min="25" max="150" step="5" value="65" />
             </div>
 
-            <p class="roi-note">Assumptions: ~2 minutes per board per manual column/group rollout and estimated $16–$24/seat/month uplift when moving from Standard/Pro to Enterprise quotes (compared against flat $29–$149/account/month SchemaSync tiers).</p>
+            <p class="roi-note">Assumptions: ~2 minutes per board per manual column/group rollout (creating the column, configuring labels/colors, and verifying groups). Estimates are illustrative.</p>
           </div>
 
           <div class="roi-outputs" aria-live="polite">
             <div class="metric">
               <span class="metric-label">Manual admin time saved</span>
               <span class="metric-value" id="out-hours">4.7 hrs/mo</span>
-              <span class="metric-sub" id="out-ops">140 manual board edits avoided monthly</span>
+              <span class="metric-sub" id="out-ops">140 manual board edits automated monthly</span>
             </div>
             <div class="metric-divider"></div>
             <div class="metric">
-              <span class="metric-label">Est. Enterprise upgrade avoided</span>
-              <span class="metric-value metric-value-accent" id="out-savings">$3,012–$4,932 / yr</span>
-              <span class="metric-sub" id="out-tier">Compared to planned Growth tier ($69/mo flat)</span>
+              <span class="metric-label">Est. annual admin time value</span>
+              <span class="metric-value metric-value-accent" id="out-savings">$3,640 / yr</span>
+              <span class="metric-sub" id="out-tier">56.0 hrs/yr saved · Growth tier is $69/mo flat</span>
             </div>
           </div>
         </div>
@@ -368,7 +371,7 @@
             <ul class="tier-features">
               <li>Up to 15 synced live boards</li>
               <li>On-demand Master-to-Fleet diff &amp; sync</li>
-              <li>Board View on Standard &amp; Pro</li>
+              <li>Board View + Sidekick drift checks (all plans)</li>
               <li>Read-only Status &amp; Dropdown drift report</li>
             </ul>
             <a class="btn btn-secondary btn-full" href="#waitlist">Join Free Beta</a>
@@ -417,7 +420,7 @@
       <div class="container waitlist-wrap">
         <div class="waitlist-copy">
           <h2>Request Early Access to the Free Public Beta</h2>
-          <p>We&rsquo;re onboarding our first wave of Standard and Pro workspace admins managing 10+ live boards. Early beta workspaces lock in free usage during the full review and beta period.</p>
+          <p>We&rsquo;re onboarding our first wave of workspace admins managing 10+ live boards. Early beta workspaces lock in free usage during the full review and beta period.</p>
           <ul class="waitlist-perks">
             <li>Zero billing card required during beta</li>
             <li>Direct influence on column-type coverage &amp; drift alerts</li>
@@ -471,10 +474,10 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <div class="footer-brand">
-        <strong>SchemaSync</strong> for monday.com · Interactive validation preview
+        <strong>SchemaSync</strong> · Independent preview built for monday.com boards
       </div>
       <p class="footer-privacy">
-        Zero tracking cookies or third-party ad pixels. Your email is used strictly to send your SchemaSync Free Beta invite. Not affiliated with or endorsed by monday.com Ltd.
+        Zero tracking cookies or third-party ad pixels. Your email is used strictly to send your SchemaSync Free Beta invite. Not affiliated with, sponsored by, or endorsed by monday.com Ltd.
       </p>
       <div class="footer-copy">&copy; 2027 SchemaSync</div>
     </div>
