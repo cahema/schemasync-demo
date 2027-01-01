@@ -7,6 +7,6 @@
  */
 export const WAITLIST_CONFIG = {
   provider: "formspree", // "formspree" | "web3forms"
-  formspreeEndpoint: "", // e.g. "https://formspree.io/f/abcdefgh"
+  formspreeEndpoint: "https://formspree.io/f/mdezjvrq",
   web3formsAccessKey: "", // e.g. "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
 };
