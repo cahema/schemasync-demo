@@ -1495,7 +1495,14 @@ input[type="range"] {
 
 .footer-privacy {
   margin: 0;
-  max-width: 560px;
+  max-width: 640px;
+}
+
+.consent-row a,
+.footer-privacy a {
+  color: var(--primary);
+  text-decoration: underline;
+  text-underline-offset: 2px;
 }
 
 /* Responsive */
